@@ -40,3 +40,12 @@ jobs:
         with:
           name: ben-note-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Ben Note 1.0.0
+          files: app/build/outputs/apk/debug/*.apk
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
