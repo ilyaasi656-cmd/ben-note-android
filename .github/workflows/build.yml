@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
       - name: Set up JDK
@@ -13,17 +15,14 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Accept SDK licenses
+      - name: Prepare assets
+        run: |
+          mkdir -p app/src/main/assets
+          cp index.html styles.css app.js assistant-config.js app/src/main/assets/
+      - name: Build APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" 2>/dev/null || true
-      - name: Setup Gradle
-        uses: gradle/gradle-build-action@v3
-      - name: Build APK
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-        run: gradle assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
