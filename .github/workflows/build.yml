@@ -22,7 +22,7 @@ jobs:
       - name: Build APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
-          gradle assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon --warning-mode none
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
