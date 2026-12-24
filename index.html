@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Note — ملاحظات على الورق</title>
 <meta name="description" content="Ben Note: ملاحظات قابلة للسحب، مرتبطة بخيوط، على سطح المكتب.">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body data-theme="light">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -65,6 +65,8 @@
     <button class="icon-btn" id="exportBtn" title="تصدير (Ctrl+S)"><svg class="ic"><use href="#ic-export"/></svg></button>
     <button class="icon-btn" id="importBtn" title="استيراد"><svg class="ic"><use href="#ic-import"/></svg></button>
     <input type="file" id="importFile" accept="application/json" hidden>
+    <button class="icon-btn" id="propsToggle" title="إظهار/إخفاء الخصائص"><svg class="ic"><use href="#ic-close"/></svg></button>
+    <button class="icon-btn" id="railToggle" title="إظهار/إخفاء الأدوات"><svg class="ic"><use href="#ic-close"/></svg></button>
     <button class="icon-btn" id="helpBtn" title="اختصارات (? )"><svg class="ic"><use href="#ic-help"/></svg></button>
   </div>
 </header>
@@ -171,6 +173,6 @@
 </div>
 
 <script src="assistant-config.js"></script>
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 </body>
 </html>

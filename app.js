@@ -276,12 +276,14 @@ function selectNote(id) {
   notesLayer.querySelectorAll('.note').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
   updateProps(); updateSizeSliders();
   document.body.classList.toggle('note-selected', !!(state.selectedNoteId || state.selectedConnId));
+  if (state.selectedNoteId || state.selectedConnId) { document.body.classList.remove('props-collapsed'); document.body.classList.add('props-open'); }
 }
 function selectConn(id) {
   state.selectedConnId = id; state.selectedNoteId = null;
   notesLayer.querySelectorAll('.note.selected').forEach(el => el.classList.remove('selected'));
   renderConnections(); updateProps();
   document.body.classList.toggle('note-selected', !!(state.selectedNoteId || state.selectedConnId));
+  if (state.selectedNoteId || state.selectedConnId) { document.body.classList.remove('props-collapsed'); document.body.classList.add('props-open'); }
 }
 
 function deleteNote(id) {
@@ -1383,6 +1385,7 @@ document.addEventListener('mouseup', e => {
       notesLayer.querySelectorAll('.note.selected').forEach(el => el.classList.remove('selected'));
       renderConnections(); updateProps();
       document.body.classList.toggle('note-selected', false);
+      document.body.classList.remove('props-open');
     }
   }
 });
@@ -2000,6 +2003,7 @@ async function asstSend(text) {
   if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
   let touchStart = null, touchMoved = false;
   let pinchDist = null, pinchZoom = null;
+  let twoFingerStart = null, twoFingerMoved = false;
   function synth(type, t, target) {
     try {
       const ev = new MouseEvent(type, { bubbles: true, cancelable: true, view: window,
@@ -2032,6 +2036,8 @@ async function asstSend(text) {
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       pinchDist = Math.hypot(dx, dy);
       pinchZoom = state.zoom;
+      twoFingerStart = { x: (e.touches[0].clientX + e.touches[1].clientX)/2, y: (e.touches[0].clientY + e.touches[1].clientY)/2, t: Date.now() };
+      twoFingerMoved = false;
       e.preventDefault();
     }
   }, { passive: false });
@@ -2050,20 +2056,64 @@ async function asstSend(text) {
       const dy = e.touches[0].clientY - e.touches[1].clientY;
       const dist = Math.hypot(dx, dy);
       const scale = dist / pinchDist;
-      state.zoom = Math.min(2.5, Math.max(0.4, +(pinchZoom * scale).toFixed(3)));
-      applyTransform();
+      if (twoFingerStart) {
+        const mx = (e.touches[0].clientX + e.touches[1].clientX)/2;
+        const my = (e.touches[0].clientY + e.touches[1].clientY)/2;
+        if (Math.hypot(mx - twoFingerStart.x, my - twoFingerStart.y) > 8) twoFingerMoved = true;
+        if (Math.abs(scale - 1) > 0.05) twoFingerMoved = true;
+      }
+      if (twoFingerMoved) {
+        state.zoom = Math.min(2.5, Math.max(0.4, +(pinchZoom * scale).toFixed(3)));
+        applyTransform();
+      }
       e.preventDefault();
     }
   }, { passive: false });
   canvasWrap.addEventListener('touchend', e => {
     cancelLP();
+    if (twoFingerStart && !twoFingerMoved && e.touches.length === 0 && (Date.now() - twoFingerStart.t) < 500) {
+      const mx = twoFingerStart.x, my = twoFingerStart.y;
+      const el = document.elementFromPoint(mx, my);
+      const noteEl = el && el.closest ? el.closest('.note') : null;
+      const fake = { clientX: mx, clientY: my };
+      window.__blockCtxHide = true;
+      setTimeout(() => { window.__blockCtxHide = false; }, 400);
+      if (noteEl && noteEl.dataset && noteEl.dataset.id) openCtxMenu(fake, 'note', noteEl.dataset.id);
+      else openCtxMenu(fake, 'canvas', null);
+    }
     const t = (e.changedTouches && e.changedTouches[0]) || (touchStart && { clientX: touchStart.x, clientY: touchStart.y });
-    if (t) synth('mouseup', t, document);
-    touchStart = null; pinchDist = null;
+    if (t && e.touches.length === 0 && !twoFingerStart) synth('mouseup', t, document);
+    touchStart = null; pinchDist = null; twoFingerStart = null; twoFingerMoved = false;
     e.preventDefault();
   }, { passive: false });
   // prevent context menu default on touch
   document.addEventListener('contextmenu', e => { if (e.pointerType === 'touch') e.preventDefault(); }, { passive: false });
+})();
+
+// ---------- Collapsible panels (mobile & desktop) ----------
+(function setupPanels() {
+  const propsToggle = $('propsToggle');
+  const railToggle = $('railToggle');
+  function setIcon(btn, collapsed) {
+    if (!btn) return;
+    btn.innerHTML = collapsed
+      ? '<svg class="ic"><use href="#ic-plus"/></svg>'
+      : '<svg class="ic"><use href="#ic-close"/></svg>';
+  }
+  function update() {
+    setIcon(propsToggle, document.body.classList.contains('props-collapsed'));
+    setIcon(railToggle, document.body.classList.contains('rail-collapsed'));
+  }
+  if (propsToggle) propsToggle.addEventListener('click', () => {
+    const c = document.body.classList.toggle('props-collapsed');
+    if (!c) document.body.classList.add('props-open'); else document.body.classList.remove('props-open');
+    update();
+  });
+  if (railToggle) railToggle.addEventListener('click', () => {
+    document.body.classList.toggle('rail-collapsed');
+    update();
+  });
+  update();
 })();
 
 // ---------- Init ----------
