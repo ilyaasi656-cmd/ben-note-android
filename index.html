@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Note — ملاحظات على الورق</title>
+<meta name="description" content="Ben Note: ملاحظات قابلة للسحب، مرتبطة بخيوط، على سطح المكتب.">
+<link rel="stylesheet" href="styles.css?v=43">
+</head>
+<body data-theme="light">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-select" viewBox="0 0 24 24"><path d="M4 2l14 14-6 1-3 6-2-1 3-6-6-1z" fill="currentColor"/></symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 11V7a4 4 0 017.6-1.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-done-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12.2l2.8 2.8L16 9.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-export" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-import" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 14l5-5 5 5M12 9v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M3 13a9 9 0 102.6-6.4L3 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6M21 13a9 9 0 11-2.6-6.4L21 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-page" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ic-dup" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-front" viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z" fill="currentColor"/></symbol>
+  <symbol id="ic-done" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-zoomin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-zoomout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-assistant" viewBox="0 0 24 24">
+    <path d="M4 7a2.5 2.5 0 012.5-2.5h11A2.5 2.5 0 0120 7v6.5a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 014 13.5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M12 7.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" fill="currentColor"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1h.2a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M10 13l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-eraser" viewBox="0 0 24 24"><path d="M16 3l5 5-9 9H7l-4-4a2 2 0 010-2.8L14.2 3.2A2 2 0 0116 3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 21h12M8.5 9.5l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 00-4 0v5M14 11V4a2 2 0 00-4 0v7M10 11V5a2 2 0 00-4 0v9l-2-2a2 2 0 00-3 3l5 5a5 5 0 004 2h6a4 4 0 004-4v-5a2 2 0 00-2 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="page-tabs" id="pageTabs"></div>
+    <button class="icon-btn" id="addPageBtn" title="صفحة جديدة (Ctrl+N)"><svg class="ic"><use href="#ic-plus"/></svg></button>
+  </div>
+  <div class="topbar-mid">
+    <input type="search" id="searchInput" placeholder="بحث…" class="search">
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="undoBtn" title="تراجع (Ctrl+Z)"><svg class="ic"><use href="#ic-undo"/></svg></button>
+    <button class="icon-btn" id="redoBtn" title="إعادة (Ctrl+Y)"><svg class="ic"><use href="#ic-redo"/></svg></button>
+    <button class="icon-btn" id="themeBtn" title="تبديل المظهر"><svg class="ic" id="themeIcon"><use href="#ic-moon"/></svg></button>
+    <button class="icon-btn" id="printBtn" title="تصدير PDF / طباعة الصفحة"><svg class="ic"><use href="#ic-print"/></svg></button>
+    <button class="icon-btn" id="exportBtn" title="تصدير (Ctrl+S)"><svg class="ic"><use href="#ic-export"/></svg></button>
+    <button class="icon-btn" id="importBtn" title="استيراد"><svg class="ic"><use href="#ic-import"/></svg></button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+    <button class="icon-btn" id="helpBtn" title="اختصارات (? )"><svg class="ic"><use href="#ic-help"/></svg></button>
+  </div>
+</header>
+
+<aside class="rail" id="rail">
+  <button class="rail-btn active" data-tool="select" title="تحديد/تحريك (V)"><svg class="ic"><use href="#ic-select"/></svg></button>
+  <button class="rail-btn" data-tool="draw" title="رسم/كتابة (D)"><svg class="ic"><use href="#ic-pen"/></svg></button>
+  <div class="rail-sep"></div>
+  <button class="rail-btn" id="zoomInBtn" title="تكبير (+)"><svg class="ic"><use href="#ic-zoomin"/></svg></button>
+  <button class="rail-btn" id="zoomOutBtn" title="تصغير (-)"><svg class="ic"><use href="#ic-zoomout"/></svg></button>
+  <button class="rail-btn" id="zoomResetBtn" title="إعادة (0)">1:1</button>
+  <div class="rail-sep"></div>
+  <button class="rail-btn small-text" id="numBtn" title="ترقيم الملاحظات">#</button>
+  <div class="rail-draw" id="railDraw" hidden></div>
+  <div class="rail-draw rail-note" id="railNote" hidden></div>
+</aside>
+
+<main class="canvas-wrap" id="canvasWrap">
+  <div class="canvas" id="canvas">
+    <svg class="strings" id="strings"></svg>
+    <div class="notes-layer" id="notesLayer"></div>
+    <svg class="strings strings-top" id="stringsTop"></svg>
+    <canvas class="draw-overlay" id="drawOverlay" width="4000" height="3000"></canvas>
+  </div>
+  <div class="empty-hint" id="emptyHint">انقر بزر الماوس الأيمن في أي مكان لإضافة ملاحظة.</div>
+  <div class="trash-bin" id="trashBin" aria-label="سلة حذف"><svg class="ic-lg"><use href="#ic-trash"/></svg></div>
+</main>
+
+<aside class="props" id="props">
+  <h3>خصائص</h3>
+  <div id="propsBody" class="props-body">
+    <p class="muted">انقر بزر الماوس الأيمن على الورق لإضافة ملاحظة، أو اختر ملاحظة لتحريرها.</p>
+  </div>
+</aside>
+
+<footer class="statusbar">
+  <span id="statusText">جاهز</span>
+  <span id="statusCount">0 ملاحظة</span>
+</footer>
+
+<div class="ctx-menu" id="ctxMenu" hidden></div>
+
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card">
+    <h3>اختصارات لوحة المفاتيح</h3>
+    <div class="shortcut-grid">
+      <div><kbd>V</kbd> تحديد/تحريك</div>
+      <div><kbd>D</kbd> رسم/كتابة</div>
+      <div><kbd>Right-click</kbd> قائمة إضافة</div>
+      <div><kbd>Del</kbd> حذف</div>
+      <div><kbd>Space</kbd> تحديد منجز</div>
+      <div><kbd>Ctrl+Z</kbd> تراجع</div>
+      <div><kbd>Ctrl+Y</kbd> إعادة</div>
+      <div><kbd>Ctrl+S</kbd> تصدير</div>
+      <div><kbd>Ctrl+N</kbd> صفحة جديدة</div>
+      <div><kbd>+</kbd>/<kbd>-</kbd> تكبير/تصغير</div>
+      <div><kbd>0</kbd> إعادة التكبير</div>
+      <div><kbd>Esc</kbd> إلغاء/إغلاق</div>
+      <div><kbd>?</kbd> هذه المساعدة</div>
+    </div>
+    <button class="btn" id="closeHelpBtn">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal" id="colorModal" hidden>
+  <div class="modal-card small">
+    <h3>لون الملاحظة</h3>
+    <div class="color-row" id="colorRow"></div>
+    <button class="btn" id="closeColorBtn">إغلاق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="assistant" id="assistant">
+  <div class="assistant-panel" id="assistantPanel" hidden>
+    <div class="assistant-head">
+      <svg class="ic"><use href="#ic-assistant"/></svg>
+      <span>المساعد</span>
+      <button type="button" class="assistant-x" id="assistantClose" title="إغلاق"><svg class="ic"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="assistant-msgs" id="assistantMsgs"></div>
+    <div class="assistant-settings" id="assistantSettings" hidden>
+      <div class="asst-presets">
+        <button type="button" class="asst-preset" data-preset="gemini">Gemini (مجاني)</button>
+        <button type="button" class="asst-preset" data-preset="openrouter">OpenRouter (مجاني)</button>
+        <button type="button" class="asst-preset" data-preset="ollama">Ollama (محلي)</button>
+      </div>
+      <label>رابط الخدمة (OpenAI-compatible)</label>
+      <input id="asstBase" type="text" dir="ltr" placeholder="https://api.openai.com/v1">
+      <label>المفتاح</label>
+      <input id="asstKey" type="password" dir="ltr" placeholder="sk-...">
+      <label>الموديل</label>
+      <input id="asstModel" type="text" dir="ltr" placeholder="gpt-4o-mini">
+      <button type="button" class="btn" id="asstSave">حفظ</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <button type="button" class="assistant-gear" id="assistantGear" title="الإعدادات"><svg class="ic"><use href="#ic-gear"/></svg></button>
+      <input id="assistantInput" type="text" placeholder="اسأل عن التطبيق أو ملاحظاتك…" autocomplete="off">
+      <button type="submit" class="assistant-send" title="إرسال"><svg class="ic"><use href="#ic-send"/></svg></button>
+    </form>
+  </div>
+  <button type="button" class="assistant-btn" id="assistantBtn" title="المساعد الذكي"><svg class="ic-lg"><use href="#ic-assistant"/></svg></button>
+</div>
+
+<script src="assistant-config.js"></script>
+<script src="app.js?v=43"></script>
+</body>
+</html>
