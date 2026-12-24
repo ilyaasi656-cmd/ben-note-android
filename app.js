@@ -275,11 +275,13 @@ function selectNote(id) {
   state.selectedNoteId = id; state.selectedConnId = null;
   notesLayer.querySelectorAll('.note').forEach(el => el.classList.toggle('selected', el.dataset.id === id));
   updateProps(); updateSizeSliders();
+  document.body.classList.toggle('note-selected', !!(state.selectedNoteId || state.selectedConnId));
 }
 function selectConn(id) {
   state.selectedConnId = id; state.selectedNoteId = null;
   notesLayer.querySelectorAll('.note.selected').forEach(el => el.classList.remove('selected'));
   renderConnections(); updateProps();
+  document.body.classList.toggle('note-selected', !!(state.selectedNoteId || state.selectedConnId));
 }
 
 function deleteNote(id) {
@@ -1231,7 +1233,7 @@ function openCtxMenu(e, type, id) {
   ctxMenu.style.top = y + 'px';
 }
 function hideCtxMenu() { ctxMenu.hidden = true; }
-document.addEventListener('click', e => { if (!ctxMenu.contains(e.target)) hideCtxMenu(); });
+document.addEventListener('click', e => { if (window.__blockCtxHide) return; if (!ctxMenu.contains(e.target)) hideCtxMenu(); });
 document.addEventListener('contextmenu', e => {
   // canvas background
   if (e.target === canvas || e.target === canvasWrap || e.target.classList.contains('notes-layer') || e.target === stringsSvg) {
@@ -1380,6 +1382,7 @@ document.addEventListener('mouseup', e => {
       state.selectedNoteId = null; state.selectedConnId = null;
       notesLayer.querySelectorAll('.note.selected').forEach(el => el.classList.remove('selected'));
       renderConnections(); updateProps();
+      document.body.classList.toggle('note-selected', false);
     }
   }
 });
@@ -1990,6 +1993,77 @@ async function asstSend(text) {
     input.value = '';
     asstSend(t);
   };
+})();
+
+// ---------- Touch support (mobile) ----------
+(function setupTouch() {
+  if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
+  let touchStart = null, touchMoved = false;
+  let pinchDist = null, pinchZoom = null;
+  function synth(type, t, target) {
+    try {
+      const ev = new MouseEvent(type, { bubbles: true, cancelable: true, view: window,
+        clientX: t.clientX, clientY: t.clientY, button: 0, buttons: type === 'mouseup' ? 0 : 1 });
+      target.dispatchEvent(ev);
+    } catch (e) {}
+  }
+  function cancelLP() { if (window.__lpTimer) { clearTimeout(window.__lpTimer); window.__lpTimer = null; } }
+  canvasWrap.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY };
+      touchMoved = false;
+      cancelLP();
+      window.__lpTimer = setTimeout(() => {
+        window.__lpTimer = null;
+        const noteEl = e.target && e.target.closest ? e.target.closest('.note') : null;
+        const fake = { clientX: t.clientX, clientY: t.clientY };
+        window.__blockCtxHide = true;
+        setTimeout(() => { window.__blockCtxHide = false; }, 400);
+        if (noteEl && noteEl.dataset && noteEl.dataset.id) openCtxMenu(fake, 'note', noteEl.dataset.id);
+        else openCtxMenu(fake, 'canvas', null);
+        panning = null; state.drag = null; state._drawDrag = null;
+      }, 500);
+      synth('mousedown', t, e.target);
+      e.preventDefault();
+    } else if (e.touches.length === 2) {
+      cancelLP();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchDist = Math.hypot(dx, dy);
+      pinchZoom = state.zoom;
+      e.preventDefault();
+    }
+  }, { passive: false });
+  canvasWrap.addEventListener('touchmove', e => {
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      if (touchStart) {
+        const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+        if (Math.hypot(dx, dy) > 8) { touchMoved = true; cancelLP(); }
+      }
+      synth('mousemove', t, document);
+      e.preventDefault();
+    } else if (e.touches.length === 2 && pinchDist) {
+      cancelLP();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const scale = dist / pinchDist;
+      state.zoom = Math.min(2.5, Math.max(0.4, +(pinchZoom * scale).toFixed(3)));
+      applyTransform();
+      e.preventDefault();
+    }
+  }, { passive: false });
+  canvasWrap.addEventListener('touchend', e => {
+    cancelLP();
+    const t = (e.changedTouches && e.changedTouches[0]) || (touchStart && { clientX: touchStart.x, clientY: touchStart.y });
+    if (t) synth('mouseup', t, document);
+    touchStart = null; pinchDist = null;
+    e.preventDefault();
+  }, { passive: false });
+  // prevent context menu default on touch
+  document.addEventListener('contextmenu', e => { if (e.pointerType === 'touch') e.preventDefault(); }, { passive: false });
 })();
 
 // ---------- Init ----------
